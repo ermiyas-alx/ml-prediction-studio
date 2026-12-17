@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ML Prediction Studio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>ML Prediction Studio</h2>
+        <p>Explore machine learning predictions</p>
+    </header>
+
+    <main>
+
+        <section class="model-section">
+            <h2>Select a Model</h2>
+
+            <select id="model-select">
+                <option value="">Choose a model</option>
+                <option value="linear">Linear Regression</option>
+                <option value="classification">Classification</option>
+                <option value="neural">Neural Network</option>
+            </select>
+        </section>
+
+        <section class="input-section">
+            <h2>Input Data</h2>
+
+            <p>Select a model to begin making predictions.</p>
+
+            <div id="input-fields"></div>
+
+            <button id="predict-btn">Make Prediction</button>
+        </section>
+
+        <section class="result-section">
+            <h2>Prediction Result</h2>
+
+            <div id="result">
+                Your prediction will appear here.
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ML Prediction Studio | Built with Python and Flask</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

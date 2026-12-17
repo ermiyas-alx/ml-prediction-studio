@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Trained model files
+saved_models/*.pkl
+
+# Editor settings
+.vscode/
+
+# OS files
+.DS_Store
