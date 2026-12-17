@@ -238,3 +238,8 @@ saved_models/*.pkl
 
 # OS files
 .DS_Store
+
+
+# Vim swap files
+*.swp
+*.swo
