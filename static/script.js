@@ -71,10 +71,15 @@ predictButton.addEventListener("click", async function () {
 
         const data = await response.json();
 
-        result.textContent = data.message;
+        if (!response.ok) {
+            throw new Error(data.error || "Prediction failed.");
+        }
+        
+        result.textContent =
+            `Predicted house price: ${Number(data.predicted_price).toLocaleString()}`;
     }
     catch (error) {
-        result.textContent = "Something went wrong.";
+        result.textContent = error.message;
         console.error("Prediction error:", error);
     }
 });
