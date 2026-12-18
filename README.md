@@ -4,10 +4,9 @@ A local, browser-based ML workspace built with Flask + scikit-learn: upload a CS
 Linear Regression, Logistic Regression or a NumPy neural network, evaluate on held-out data, save models, predict, and
 review history. No external services or databases.
 
-## Setup (ChromeOS Crostini / Debian 12)
+## Setup
 ```bash
 cd ~/ml-prediction-studio
-source venv/bin/activate          # use your existing virtual environment
 pip install -r requirements.txt
 python app.py                     # open http://127.0.0.1:5000
 python -m unittest tests.smoke_test -v   # automated API checks
