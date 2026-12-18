@@ -1,61 +1,100 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>ML Prediction Studio</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML Prediction Studio</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
+<aside class="side">
+  <div class="brand"><span class="logo">◆</span> ML Studio</div>
+  <nav id="nav">
+    <button data-v="dashboard">▦ Dashboard</button>
+    <button data-v="datasets">☰ Datasets</button>
+    <button data-v="train">⚙ Training</button>
+    <button data-v="evaluation">◔ Evaluation</button>
+    <button data-v="predict">➤ Predictions</button>
+    <button data-v="models">▣ Saved Models</button>
+    <button data-v="history">↺ History</button>
+    <button data-v="settings">⚒ Settings <small class="badge">soon</small></button>
+  </nav>
+</aside>
+<main>
+<section id="v-dashboard" class="view">
+  <h1>Welcome to ML Prediction Studio</h1>
+  <p class="muted">Upload data, train a model, evaluate it and make predictions — all locally.</p>
+  <div id="d-stats" class="grid stats"></div>
+  <h2>Quick start</h2>
+  <div class="card row"><button class="btn primary" data-act="go" data-v="datasets">1. Upload a dataset</button>
+    <button class="btn" data-act="go" data-v="train">2. Train a model</button>
+    <button class="btn" data-act="go" data-v="predict">3. Predict</button></div>
+  <h2>Available models</h2>
+  <div class="grid">
+    <div class="card"><h3>Linear Regression</h3><p class="muted">Predict continuous values (e.g. house price). Coefficients, residuals, R².</p><button class="btn" data-act="train_with" data-model="linear_regression">Train</button></div>
+    <div class="card"><h3>Logistic Regression</h3><p class="muted">Binary or multiclass classification with probabilities, ROC and confusion matrix.</p><button class="btn" data-act="train_with" data-model="logistic_regression">Train</button></div>
+    <div class="card"><h3>Neural Network</h3><p class="muted">NumPy feedforward network with configurable layers and a loss curve.</p><button class="btn" data-act="train_with" data-model="neural_network">Train</button></div>
+  </div>
+  <h2>Recent predictions</h2><div id="d-recent"></div>
+</section>
 
-    <header>
-        <h2>ML Prediction Studio</h2>
-        <p>Explore machine learning predictions</p>
-    </header>
+<section id="v-datasets" class="view hidden">
+  <h1>Datasets</h1>
+  <div class="card row"><input type="file" id="ds-file" accept=".csv"><button class="btn primary" data-act="upload">Upload CSV</button><span class="muted small">Max 10 MB. Your file is never modified.</span></div>
+  <div id="ds-list"></div><div id="ds-detail"></div>
+</section>
 
-    <main>
+<section id="v-train" class="view hidden">
+  <h1>Training</h1>
+  <div id="t-empty" class="hidden"></div>
+  <div id="t-form">
+    <div class="grid2">
+      <div class="card"><h3>1. Data &amp; model</h3>
+        <label>Dataset<select id="t-ds"></select></label>
+        <label>Model<select id="t-model"><option value="linear_regression">Linear Regression</option><option value="logistic_regression">Logistic Regression</option><option value="neural_network">Neural Network</option></select></label>
+        <label>Target<select id="t-target"></select></label>
+        <b class="small">Features</b><div id="t-feats" class="chips"></div>
+      </div>
+      <div class="card"><h3>2. Preprocessing &amp; split</h3>
+        <label>Numeric imputation<select id="t-imp"><option value="mean">Mean</option><option value="median">Median</option><option value="most_frequent">Most frequent</option></select></label>
+        <label>Scaling<select id="t-scale"><option value="standard">Standardisation</option><option value="minmax">Min-max</option><option value="none">None</option></select></label>
+        <label class="inline"><input type="checkbox" id="t-dup"> Remove duplicate rows</label>
+        <p class="muted small">Categorical columns: most-frequent imputation + one-hot encoding. All steps are fitted on the training split only.</p>
+        <div class="grid"><label>Test size<input type="number" id="t-test" value="0.2" min="0.1" max="0.5" step="0.05"></label><label>Random seed<input type="number" id="t-seed" value="42" min="0"></label></div>
+      </div>
+      <div class="card"><h3>3. Hyperparameters</h3>
+        <p class="muted small" data-for="linear_regression">Ordinary least squares has no hyperparameters.</p>
+        <div class="grid" data-for="logistic_regression"><label>C (inverse regularisation)<input type="number" id="t-C" value="1" step="any" min="0.0001"></label><label>Max iterations<input type="number" id="t-iter" value="1000" min="50"></label></div>
+        <div data-for="neural_network"><div class="grid">
+          <label>Task<select id="t-task"><option value="">Auto-detect</option><option value="classification">Classification</option><option value="regression">Regression</option></select></label>
+          <label>Hidden layers (comma separated)<input id="t-hidden" value="16,8"></label>
+          <label>Activation<select id="t-act"><option>relu</option><option>tanh</option><option>sigmoid</option></select></label>
+          <label>Learning rate<input type="number" id="t-lr" value="0.01" step="any" min="0.00001" max="1"></label>
+          <label>Epochs<input type="number" id="t-epochs" value="200" min="1" max="1000"></label>
+          <label>Batch size<input type="number" id="t-batch" value="32" min="1" max="512"></label></div></div>
+        <label data-for="logistic_regression neural_network">Binary decision threshold<input type="number" id="t-thr" value="0.5" step="0.05" min="0.01" max="0.99"></label>
+      </div>
+    </div>
+    <button class="btn primary big-btn" data-act="train">Train model</button>
+  </div>
+</section>
 
-        <section class="model-section">
-            <h2>Select a Model</h2>
+<section id="v-evaluation" class="view hidden"><div id="eval"></div></section>
 
-            <select id="model-select">
-                <option value="">Choose a model</option>
-                <option value="linear">Linear Regression</option>
-                <option value="classification">Classification</option>
-                <option value="neural">Neural Network</option>
-            </select>
-        </section>
+<section id="v-predict" class="view hidden">
+  <h1>Predictions</h1>
+  <div id="p-empty" class="hidden"></div>
+  <div id="p-main"><div class="card"><label>Saved model<select id="p-model"></select></label><div id="p-form"></div></div><div id="p-result"></div></div>
+</section>
 
-        <section class="input-section">
-            <h2>Input Data</h2>
+<section id="v-models" class="view hidden"><h1>Saved Models</h1><div id="m-list"></div></section>
 
-            <p>Select a model to begin making predictions.</p>
+<section id="v-history" class="view hidden"><h1>Prediction History</h1><div id="h-list"></div></section>
 
-            <div id="input-fields"></div>
-
-            <button id="predict-btn">Make Prediction</button>
-        </section>
-
-        <section class="result-section">
-            <h2>Prediction Result</h2>
-
-            <div id="result">
-                Your prediction will appear here.
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>ML Prediction Studio | Built with Python and Flask</p>
-    </footer>
-
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-
+<section id="v-settings" class="view hidden"><h1>Settings</h1>
+  <div class="card"><span class="badge">Future feature</span><p class="muted">Theme, default split and storage options will live here.</p></div></section>
+</main>
+<div id="toasts"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
