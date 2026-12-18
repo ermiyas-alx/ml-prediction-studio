@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+datasets/*
+saved_models/*
+data/*
+!datasets/.gitkeep
+!saved_models/.gitkeep
+!data/.gitkeep
+.DS_Store
