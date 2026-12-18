@@ -1,4 +1,5 @@
 'use strict';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const H = s => ({h: s}), cell = c => (c && c.h !== undefined ? c.h : esc(c));
@@ -47,8 +48,8 @@ function plot(el, series, o = {}) {
   g.font = '11px system-ui';
   for (let i = 0; i <= 4; i++) {
     const xv = x0 + (x1 - x0) * i / 4, yv = y0 + (y1 - y0) * i / 4;
-    g.strokeStyle = '#e2e8f0'; g.beginPath(); g.moveTo(L, py(yv)); g.lineTo(w - R, py(yv)); g.stroke();
-    g.fillStyle = '#64748b'; g.textAlign = 'right'; g.fillText(tick(yv), L - 6, py(yv) + 4);
+    g.strokeStyle = css('--bd'); g.beginPath(); g.moveTo(L, py(yv)); g.lineTo(w - R, py(yv)); g.stroke();
+    g.fillStyle = css('--mu'); g.textAlign = 'right'; g.fillText(tick(yv), L - 6, py(yv) + 4);
     g.textAlign = 'center'; g.fillText(tick(xv), px(xv), h - B + 16);
   }
   g.textAlign = 'center'; g.fillText(o.xl || '', (L + w - R) / 2, h - 5);
@@ -61,7 +62,7 @@ function plot(el, series, o = {}) {
     const col = PAL[k % PAL.length]; g.strokeStyle = g.fillStyle = col;
     if (o.dot) { g.globalAlpha = .55; s.x.forEach((x, i) => { if (x == null || s.y[i] == null) return; g.beginPath(); g.arc(px(x), py(s.y[i]), 3, 0, 7); g.fill(); }); g.globalAlpha = 1; }
     else { g.lineWidth = 2; g.beginPath(); s.x.forEach((x, i) => i ? g.lineTo(px(x), py(s.y[i])) : g.moveTo(px(x), py(s.y[i]))); g.stroke(); g.lineWidth = 1; }
-    if (series.length > 1 && s.label) { g.textAlign = 'left'; g.fillRect(L + 10, T + 6 + k * 14, 8, 8); g.fillStyle = '#334155'; g.fillText(s.label, L + 22, T + 14 + k * 14); }
+    if (series.length > 1 && s.label) { g.textAlign = 'left'; g.fillRect(L + 10, T + 6 + k * 14, 8, 8); g.fillStyle = css('--tx'); g.fillText(s.label, L + 22, T + 14 + k * 14); }
   });
 }
 
@@ -286,3 +287,14 @@ $('#t-target').addEventListener('change', () => renderFeats(false));
 $('#p-model').addEventListener('change', () => buildForm().catch(e => toast(e.message, 'err')));
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (S.view === 'evaluation' && S.cur) rEval(); }, 200); });
 show('dashboard');
+
+/* ---------- dark mode ---------- */
+function themeLabel() { return document.documentElement.dataset.theme === 'dark' ? '☀ Light mode' : '☾ Dark mode'; }
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('theme', t); } catch {}
+  $('#theme-btn').textContent = themeLabel();
+  if (S.view === 'evaluation' && S.cur) rEval();   // redraw charts in the new colours
+}
+$('#theme-btn').textContent = themeLabel();
+$('#theme-btn').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));

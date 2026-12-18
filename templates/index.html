@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ML Prediction Studio</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -19,6 +20,7 @@
     <button data-v="history">↺ History</button>
     <button data-v="settings">⚒ Settings <small class="badge">soon</small></button>
   </nav>
+  <button id="theme-btn" class="theme-btn" type="button"></button>
 </aside>
 <main>
 <section id="v-dashboard" class="view">
