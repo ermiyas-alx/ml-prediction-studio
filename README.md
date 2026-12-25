@@ -116,7 +116,3 @@ The tests cover upload and inspection, training for each task, saving, predictio
 ## Possible future work
 
 Hyperparameter search, additional models, live training progress, dataset export and editing tools.
-
-## License
-
-Add a license of your choice (for example MIT) as a `LICENSE` file.
